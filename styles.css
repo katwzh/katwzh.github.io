@@ -248,6 +248,12 @@ body {
    ::after  — embossed tooth and fibres (lit relief; only the bumps darken)
    Strength: change each layer's opacity. */
 /* fixed so the grain also covers the panels */
+/* Chrome (and Safari) draw the grain stronger than Firefox, so the default is lighter
+   and Firefox, picked out by a property only it supports, keeps its original 0.5. */
+:root { --grain-tone: 0.4; --grain-tooth: 0.4; }
+@supports (-moz-appearance: none) {
+  :root { --grain-tone: 0.5; --grain-tooth: 0.5; }
+}
 body { position: relative; }
 body::before,
 body::after {
@@ -259,10 +265,10 @@ body::after {
   mix-blend-mode: multiply;
 }
 body::before {
-  opacity: 0.5;
+  opacity: var(--grain-tone);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.28 0 0 0 0.86  0.28 0 0 0 0.83  0.28 0 0 0 0.78  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
 }
 body::after {
-  opacity: 0.5;
+  opacity: var(--grain-tooth);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' seed='3' stitchTiles='stitch' result='grain'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.11' numOctaves='3' seed='9' stitchTiles='stitch' result='fibre'/%3E%3CfeComposite in='grain' in2='fibre' operator='arithmetic' k2='0.72' k3='0.28'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2.1' diffuseConstant='1'%3E%3CfeDistantLight azimuth='45' elevation='62'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.13'/%3E%3CfeFuncG type='linear' slope='1.12'/%3E%3CfeFuncB type='linear' slope='1.1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 }
