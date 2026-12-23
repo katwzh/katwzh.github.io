@@ -63,13 +63,40 @@ for (const button of filterButtons) {
   });
 }
 
-// Demo toggles (videos and screenshots): swap the label while open (data-open-label),
-// and pause a video when it is hidden.
+// Demo toggles (videos and screenshots): slide open and closed, swap the label while open
+// (data-open-label), and pause a video when it is hidden.
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 for (const d of document.querySelectorAll(".demo-toggle")) {
   const summary = d.querySelector("summary");
   const closedLabel = summary.textContent;
+  let anim = null;
+
   d.addEventListener("toggle", () => {
     summary.textContent = d.open ? summary.dataset.openLabel || closedLabel : closedLabel;
     if (!d.open) d.querySelector("video")?.pause();
   });
+
+  // Animate the <details> height between just the summary and its full height.
+  summary.addEventListener("click", (e) => {
+    if (reduceMotion.matches) return; // let it open and close instantly
+    e.preventDefault();
+    const closing = d.open && !d.classList.contains("closing");
+    const start = d.offsetHeight;
+    anim?.cancel();
+    d.style.overflow = "hidden";
+    if (closing) {
+      d.classList.add("closing");
+      const end = summary.offsetHeight;
+      anim = d.animate({ height: [start + "px", end + "px"] }, { duration: 400, easing: "cubic-bezier(.65,0,.35,1)" });
+      anim.onfinish = () => { d.open = false; d.classList.remove("closing"); done(); };
+    } else {
+      d.classList.remove("closing");
+      d.open = true;
+      const end = d.scrollHeight;
+      anim = d.animate({ height: [start + "px", end + "px"] }, { duration: 400, easing: "cubic-bezier(.65,0,.35,1)" });
+      anim.onfinish = done;
+    }
+  });
+
+  function done() { anim = null; d.style.overflow = ""; }
 }
