@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katherine Zhao</title>
+  <meta name="description" content="Katherine Zhao — product engineer and computer science student in London.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { const s = localStorage.getItem("site-scheme"); if (s) document.documentElement.dataset.scheme = s; } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Left column: name + menu at the top, the crochet photo filling the middle,
+       intro and footer at the bottom. It stays put; the panels drop in beside it. -->
+  <aside class="side">
+    <div class="top">
+      <a class="name" href="#" data-close>Katherine Zhao</a>
+      <nav class="menu" aria-label="Sections">
+        <a href="#experience" aria-controls="experience">Experience</a>
+        <a href="#projects" aria-controls="projects">Projects</a>
+        <a href="#contact" aria-controls="contact">Contact</a>
+      </nav>
+    </div>
+
+    <figure class="photo">
+      <span class="frame">
+        <img src="images/crochet.webp" alt="Long cream filet crochet panel with a lace pattern" width="240" height="592">
+      </span>
+    </figure>
+
+    <div class="bottom">
+      <div class="intro">
+        <p><b>Katherine Zhao</b> is a product engineer and computer science student, based in London.</p>
+        <p>Currently studying for a BSc in Computer Science at King's College London, and working as a Product Engineer at Serac Group.</p>
+      </div>
+      <div class="colophon">
+        <p>© 2026 Katherine Zhao</p>
+        <p>Last updated 23.12.2026</p>
+        <p><button class="scheme" type="button" aria-label="Change colour scheme">◐ Blue</button></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Panels: each drops down from the top when its menu item is clicked.
+       Content sits in the middle and right columns. -->
+  <section class="panel" id="projects" aria-label="Projects">
+    <div class="content">
+      <ol class="rows">
+        <li>
+          <div><span class="head"><span><span class="num">(01)</span> <b>Green Field</b></span><span class="sub date">02.2026</span></span><span class="sub">Python, FastAPI, JavaScript, Arduino, PostgreSQL</span><b class="award">Winner, HackSussex 2026</b></div>
+          <div>
+            <p>A dashboard that tells farmers how much to water each of their nine farm zones, and when. An Arduino sends soil readings to a FastAPI backend, which checks them against the weather forecast and holds back watering if rain is coming. Warns about blight risk from temperature and rainfall, and sends email notifications when a field gets too dry or waterlogged.</p>
+            <p class="code-link"><a href="https://github.com/alexsukhin/hacksussex2026" target="_blank" rel="noopener">See code<span class="arrow" aria-hidden="true">↗</span></a></p>
+            <details class="demo-toggle">
+              <summary data-open-label="Hide demo">Watch demo</summary>
+              <video class="demo" src="media/greenfield.mp4" poster="media/greenfield.jpg" controls muted playsinline preload="none" width="1120" height="630" aria-label="Green Field demo video: GreenField telling a farmer to water the potatoes, with a map of fields below. No sound."></video>
+            </details>
+          </div>
+        </li>
+        <li>
+          <div><span class="head"><span><span class="num">(02)</span> <b>Green Brick</b></span><span class="sub date">02.2026</span></span><span class="sub">Python, FastAPI, JavaScript, Mapbox GL</span><b class="award">Winner, HackLondon 2026</b></div>
+          <div>
+            <p>Helps homeowners work out which energy upgrades are worth it, i.e. pay for themselves. Uses a FastAPI backend to pull data from HM Land Registry, the EPC Register and the IBex Planning API to estimate how much an upgrade, e.g. a heat pump or solar panels, adds to a home's value (the "Green Premium"). A map of similar retrofits approved nearby shows how likely you are to get planning permission.</p>
+            <details class="demo-toggle">
+              <summary data-open-label="Hide demo">Watch demo</summary>
+              <video class="demo" src="media/greenbrick.mp4" poster="media/greenbrick.jpg" controls muted playsinline preload="none" width="1120" height="630" aria-label="Green Brick demo video: a drawn house beside the cost and yearly saving of its upgrades. No sound."></video>
+            </details>
+          </div>
+        </li>
+        <li>
+          <div><span class="head"><span><span class="num">(03)</span> <b>Space Video Sonification</b></span><span class="sub date">08.2025</span></span><span class="sub">Python, OpenCV, NumPy</span></div>
+          <div><p>Sonification of celestial footage into audio, using an OpenCV pipeline to track the brightness, size and position of objects frame by frame, then using this data to set the pitch, volume and timbre of a musical accompaniment to the footage.</p></div>
+        </li>
+        <li>
+          <div><span class="head"><span><span class="num">(04)</span> <b>Recipify</b></span><span class="sub date">03.2025</span></span><span class="sub">Django</span></div>
+          <div><p>A social recipe site built in Django featuring AI-driven search functionality to analyse specific user situations, delivering personalised recipe suggestions from the database rather than generic results. Includes a follower-based social system with profiles, Gravatar integration, and full CRUD operations.</p></div>
+        </li>
+        <li>
+          <div><span class="head"><span><span class="num">(05)</span> <b>Group Messaging App</b></span><span class="sub date">02.2025</span></span><span class="sub">Flask, Firebase, React</span><b class="award">MinervaHack 2025</b></div>
+          <div><p>Real-time group messaging platform with a React frontend, a Flask backend, and Firebase for storage and sign-in. Uses the ChatGPT API to provide AI-powered role delegation and conflict resolution.</p></div>
+        </li>
+        <li>
+          <div><span class="head"><span><span class="num">(06)</span> <b>Windows 98 Recreation</b></span><span class="sub date">2021 – 2023</span></span><span class="sub">HTML, CSS, JavaScript</span></div>
+          <div>
+            <p>A Windows 98 desktop in the browser, in plain HTML, CSS and JavaScript with no UI libraries. You can drag the windows around and stack them on top of each other. It later became lunospace, a personal site (2021–2023).</p>
+            <details class="demo-toggle">
+              <summary data-open-label="Hide">View</summary>
+              <img class="demo" src="images/win98.jpg" alt="Lunospace, a Windows 98-style desktop: plaid wallpaper and desktop icons, with information, lunospace and updates windows open above a taskbar" width="2000" height="1000" loading="lazy">
+            </details>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="panel" id="experience" aria-label="Experience">
+    <div class="content">
+      <!-- role filter: roles marked data-tech stay visible under "Tech" -->
+      <div class="filter" role="group" aria-label="Filter roles">
+        <span aria-hidden="true">(</span>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-filter="tech" aria-pressed="false">Tech</button>
+        <span aria-hidden="true">)</span>
+      </div>
+      <ul class="rows roles">
+        <li data-tech>
+          <div><span class="head"><b>Product Engineer</b><span class="sub date">09.2025 – Present</span></span><span class="sub">Serac Group</span></div>
+          <ul class="notes">
+            <li>Shipped features across the Planda Portal applicant app, the council dashboard, the internal admin tools and the backend APIs (TypeScript, Next.js, AWS Lambda, Postgres).</li>
+            <li>Built Planda Wrapped, a personalised end-of-year recap for every customer team, with stats you can share and a gift card reward for posting on LinkedIn.</li>
+            <li>Launched the portal Inbox and an application tracker, so applicants can see council emails, the expected validation time and each delivery step in one place.</li>
+            <li>Shipped council-facing features including remittance reports, bank details checked by a call-back, refund flagging and a redesigned fee calculator.</li>
+            <li>Built internal Middle Office ticketing and a feature-request board, and wrote product specs for Planda Land (site search) and the Wales launch.</li>
+          </ul>
+        </li>
+        <li data-tech>
+          <div><span class="head"><b>Software Engineer</b><span class="sub date">06.2026 – 09.2026</span></span><span class="sub">FactSet, Internship</span></div>
+          <ul class="notes">
+            <li>Developed the Chart Contextual Layout Awareness engine in C# and .NET to automate axis scaling, financial number formatting, and text wrapping, significantly reducing manual chart cleanup time for investment bankers.</li>
+            <li>Implemented spatial optimization algorithms and a core LayoutEngine service to prevent label and annotation collisions, validating reliability against sample chart XMLs with &gt;80% unit test coverage.</li>
+          </ul>
+        </li>
+        <li>
+          <div><span class="head"><b>Public Speaking &amp; Debate Tutor</b><span class="sub date">11.2023 – 04.2026</span></span><span class="sub">Self-employed</span></div>
+          <ul class="notes">
+            <li>Lessons built around each student's needs and learning style.</li>
+          </ul>
+        </li>
+        <li data-tech>
+          <div><span class="head"><b>Machine Learning Placement</b><span class="sub date">07.2023</span></span><span class="sub">STFC ISIS Neutron and Muon Source</span></div>
+          <ul class="notes">
+            <li>Developed a machine learning model in Python to predict steady-state behaviour in material samples, achieving strong predictive performance during testing.</li>
+            <li>Preprocessed and analysed a large experimental dataset using Pandas, NumPy, and scikit-learn, handling missing data, outliers, and scaling to optimise model accuracy.</li>
+            <li>Produced technical documentation and presented findings to research staff, supporting ongoing materials science research.</li>
+          </ul>
+        </li>
+        <li data-tech>
+          <div><span class="head"><b>Work Experience</b><span class="sub date">02.2023</span></span><span class="sub">Cisco</span></div>
+          <ul class="notes">
+            <li>Rotated through networking, cybersecurity and cloud teams.</li>
+            <li>Led a group project on the technology gap in low-income areas.</li>
+          </ul>
+        </li>
+        <li>
+          <div><span class="head"><b>Game Artist</b><span class="sub date">02.2021 – 06.2024</span></span><span class="sub">Pocket Worlds</span></div>
+          <ul class="notes">
+            <li>Created a diverse range of virtual assets from concept to production, adhering to specific client requirements.</li>
+            <li>Aided in game asset approval by enforcing stylistic integrity through feedback on other user-submitted assets.</li>
+            <li>Worked in a team to organise and host official collaborative sitewide events, to deliver engaging experiences for users.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2 class="label">Education</h2>
+      <ul class="rows">
+        <li><div><span class="head"><b>BSc Computer Science</b><span class="sub date">2024 – 2028</span></span><span class="sub">King's College London</span></div><div>Predicted high First</div></li>
+        <li><div><span class="head"><b>A-Levels</b><span class="sub date">2017 – 2024</span></span><span class="sub">Kendrick School &amp; Sixth Form</span></div><div>Maths, Economics, Physics, Further Maths</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" id="contact" aria-label="Contact">
+    <div class="content">
+      <ul class="plain">
+        <li><a href="https://www.linkedin.com/in/katherine-zhao-573067283/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li>Contact for CV</li>
+        <li><a class="quiet" href="mailto:katherinezhao99@gmail.com">katherinezhao99@gmail.com</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <script src="site.js"></script>
+  <script src="scheme.js"></script>
+  <script src="sounds.js"></script>
+</body>
+</html>

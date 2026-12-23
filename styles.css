@@ -1,0 +1,268 @@
+/* Layout after a three-column studio site: fixed left column, panels that drop in from the top.
+   (Earlier versions of the site are in archive/.) */
+
+:root {
+  --paper: #fbfbf9;
+  --ink: #2a2ad0;
+  --faint: rgba(42, 42, 208, 0.45);
+  --lines: rgba(42, 42, 208, 0.025);
+  --ph: #efefec;
+  --photo-bg: var(--ink);
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* alternate scheme: Fig — cream paper and sage-grey ink.
+   The ink is a touch darker than a poster grey so small text stays readable. */
+:root[data-scheme="fig"] {
+  --paper: #fdfde8;
+  --ink: #6e725f;
+  --faint: rgba(110, 114, 95, 0.4);
+  --lines: rgba(110, 114, 95, 0.03);
+  --ph: #f1f1dd;
+  /* accent: a fig purple, used sparingly (photo panel, menu and filter markers).
+     Text that sits on it uses --on-accent, the cream paper colour. */
+  --accent: #955a8a;
+  --on-accent: #fdfde8;
+  --photo-bg: var(--accent);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background:
+    repeating-linear-gradient(0deg, var(--lines) 0 1px, transparent 1px 4px),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.2;
+}
+a { color: var(--ink); text-decoration-line: underline; }
+a:hover { text-decoration-line: none; }
+h1, h2, h3, p, ul, ol { margin: 0; font-size: inherit; font-weight: normal; }
+ul, ol { list-style: none; padding: 0; }
+img { max-width: 100%; display: block; }
+::selection { background: var(--ink); color: var(--paper); }
+
+/* every underline on the page: 1px thick, 2px below the text.
+   Rules below only switch underlines on/off (text-decoration-line), never the shorthand,
+   so they can't reset this. */
+* { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* cursor: a plain blue square, centred on the pointer, everywhere (links and buttons too) */
+html, a, button, summary, [role="button"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='12' height='12' fill='%232a2ad0'/%3E%3C/svg%3E") 6 6, auto;
+}
+
+/* ---------- layout ---------- */
+/* page columns: left (name, menu, photo, intro) | middle (titles) | right (details) = 30% | 30% | 40%.
+   The rows inside a panel split 3 : 4 too, so they line up exactly with the middle and right columns. */
+:root { --cols: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 4fr); --pad-y: 28px; --pad-x: 32px; --gap: 24px; --stack: 32px; --drop: 0.8s cubic-bezier(.65, 0, .35, 1); }
+
+body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  padding: var(--pad-y) var(--pad-x);
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--gap);
+}
+
+/* left column. No z-index on .side itself, so its parts can sit above the panels on desktop
+   and (on phones) only the menu stays above them. */
+.side {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.side > * { position: relative; z-index: 20; }
+
+.top { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+/* name set like the JERRY BUTTLES title: Helvetica Neue Bold, 17px, all caps */
+.name { font-weight: 700; font-size: 17px; line-height: 1.2; text-transform: uppercase; letter-spacing: 0; text-decoration-line: none; }
+.menu a { display: block; width: fit-content; margin-left: auto; text-align: right; text-decoration-line: none; }
+.menu a:hover, .menu a[aria-current="true"] { text-decoration-line: underline; }
+
+/* the photo sits at the bottom of the space between the name and the intro, just above the intro.
+   Size: change the 296px height (= 120px wide; the width follows the photo's shape).
+   In short windows it shrinks to fit, border and all. */
+.photo { flex: 1; min-height: 0; margin: 24px 0 var(--stack); display: flex; align-items: flex-end; }
+.frame { position: relative; isolation: isolate; display: block; height: min(296px + 24px, 100%); }
+.photo img {
+  display: block;
+  height: 100%;
+  width: auto;
+  padding: 12px;
+  background: var(--photo-bg);
+}
+
+.intro { max-width: 400px; }
+.intro p + p { text-indent: 2em; }
+/* same gap above the intro (from the photo) and above this */
+.colophon { margin-top: var(--stack); font-size: 12px; }
+
+/* a solid block in the scheme's colour (blue, or Fig purple), with paper-coloured text */
+.scheme {
+  font: inherit;
+  color: var(--paper);
+  background: var(--photo-bg);
+  border: 0;
+  padding: 0 0.3em;
+  text-align: left;
+}
+.scheme:hover { opacity: 0.85; }
+
+/* ---------- panels ---------- */
+/* Full-screen sheets of the same paper, parked above the top edge.
+   Opening one slides it down; closing slides it back up. */
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  padding: var(--pad-y) var(--pad-x) 64px;
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-content: start;
+  gap: var(--gap);
+  background:
+    repeating-linear-gradient(0deg, var(--lines) 0 1px, transparent 1px 4px),
+    var(--paper);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform var(--drop), visibility 0s 0.8s;
+}
+.panel.open {
+  z-index: 11;            /* the one dropping in covers the one leaving */
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform var(--drop), visibility 0s 0s;
+}
+/* loading index.html#experience focuses the panel; it is not a control, so no focus ring */
+.panel:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .panel, .panel.open { transition: none; }
+}
+
+/* panel text lives in the middle and right columns */
+.content { grid-column: 2 / span 2; }
+.label { text-decoration-line: underline; margin-bottom: 14px; }
+.rows + .label { margin-top: 40px; }
+
+/* two sub-columns, titles | details, split 3 : 4 to match the page's middle and right columns */
+.rows > li {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  gap: var(--gap);
+  margin-bottom: 16px;
+}
+.rows p + p { margin-top: 8px; }
+/* project demo videos: hidden behind a "Watch demo" toggle under the description.
+   Nothing downloads until play is pressed. */
+.code-link { margin-top: 8px; }
+.code-link + .demo-toggle { margin-top: 2px; }
+.demo-toggle { margin-top: 8px; }
+.demo-toggle summary { list-style: none; width: fit-content; text-decoration-line: underline; }
+.demo-toggle summary::-webkit-details-marker { display: none; }
+/* arrows sit outside the underline: an inline-block isn't underlined by its parent */
+.demo-toggle summary::after, .arrow { display: inline-block; margin-left: 0.25em; text-decoration-line: none; }
+.demo-toggle summary::after { content: "↓"; }
+.demo-toggle summary:hover { text-decoration-line: none; }
+.demo-toggle[open] summary::after { content: "↑"; }
+.demo { display: block; width: 100%; height: auto; margin-top: 10px; background: var(--ink); }
+.sub { display: block; opacity: .75; }
+.award { display: block; text-align: right; }
+/* project name on the left, date on the right of the same line */
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.date { text-align: right; white-space: nowrap; }
+.num { display: inline-block; min-width: 2.6em; }
+/* dot bullets with a hanging indent: wrapped lines line up under the text, not the dot */
+.notes li { position: relative; padding-left: 1em; margin-bottom: 2px; }
+.notes li::before { content: "•"; position: absolute; left: 0; }
+.plain li + li { margin-top: 2px; }
+
+/* ( All | Tech ) switch at the top of Experience; the chosen one is underlined */
+.filter { display: flex; gap: 0.4em; margin-bottom: 14px; }
+.filter button {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration-line: none;
+}
+.filter button:hover, .filter button[aria-pressed="true"] { text-decoration-line: underline; }
+.roles > li[hidden] { display: none; }
+/* a link shown without an underline (underlines on hover) */
+.quiet { text-decoration-line: none; }
+.quiet:hover { text-decoration-line: underline; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 800px) {
+  :root { --pad-y: 20px; --pad-x: 16px; --gap: 20px; }
+  body { height: auto; overflow: visible; display: block; }
+  .side { min-height: 100vh; min-height: 100dvh; }
+  /* only the name and menu stay above the panels */
+  .side > * { z-index: auto; }
+  .top { z-index: 20; position: sticky; top: 0; padding: var(--pad-y) 0 12px; margin-top: calc(-1 * var(--pad-y)); background: var(--paper); }
+  .photo { flex: none; }
+  .frame { height: 320px; }
+  .panel { display: block; padding-top: 110px; }
+  .rows > li { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* ---------- markers ---------- */
+/* a small square beside the open menu item and the chosen filter, in the text colour */
+.menu a[aria-current="true"]::before,
+.filter button[aria-pressed="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.35em;
+  background: var(--ink);
+}
+
+/* ---------- Fig accent ---------- */
+/* Fig-purple touches that only appear in the Fig scheme: a purple panel behind the photo,
+   a small square beside the open menu item and chosen filter, purple text selection and cursor. */
+:root[data-scheme="fig"] ::selection { background: var(--accent); color: var(--on-accent); }
+
+:root[data-scheme="fig"],
+:root[data-scheme="fig"] a,
+:root[data-scheme="fig"] button,
+:root[data-scheme="fig"] summary {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='12' height='12' fill='%23955a8a'/%3E%3C/svg%3E") 6 6, auto;
+}
+
+/* the Fig marker square beside the open menu item and chosen filter is purple */
+:root[data-scheme="fig"] .menu a[aria-current="true"]::before,
+:root[data-scheme="fig"] .filter button[aria-pressed="true"]::before { background: var(--accent); }
+
+/* ---------- paper texture ---------- */
+/* Two generated layers, multiplied over the page so flat paper stays full colour:
+   ::before — soft blotchy tone across the sheet
+   ::after  — embossed tooth and fibres (lit relief; only the bumps darken)
+   Strength: change each layer's opacity. */
+/* fixed so the grain also covers the panels */
+body { position: relative; }
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+body::before {
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.28 0 0 0 0.86  0.28 0 0 0 0.83  0.28 0 0 0 0.78  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+body::after {
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' seed='3' stitchTiles='stitch' result='grain'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.11' numOctaves='3' seed='9' stitchTiles='stitch' result='fibre'/%3E%3CfeComposite in='grain' in2='fibre' operator='arithmetic' k2='0.72' k3='0.28'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2.1' diffuseConstant='1'%3E%3CfeDistantLight azimuth='45' elevation='62'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.13'/%3E%3CfeFuncG type='linear' slope='1.12'/%3E%3CfeFuncB type='linear' slope='1.1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
